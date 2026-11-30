@@ -20,3 +20,8 @@
 5. modul js ktory uzywa faceapi [link](https://github.com/justadudewhohacks/face-api.js/blob/master/README.md)
 6. napisanie+podlaczenie css do plikow html (jeden wspolny css)
 8. modele do bazy danych, po rozmowie z innymi grupami
+9. separacje plikow serwowanych jako stronka (html/css/js) w osobne pliki, tzn globalny style.css, osobne html i skrypty js osobno od stronki - np do kalibracji, do walidacji kodu
+10. dodanie konfiguracji testu na podstawie jsona od gr 1 do schematu bazy
+11. frontend: zapis wynikow kalibracji do bazy [js -> POST na serwer pythona]
+12. backednd: zapis wynikow kalibracji do bazy [kontroler POST -> serwer zapisuje objekt z wynikami do tabeli]
+13. kacper: to jego zadanie no nie pamietam
