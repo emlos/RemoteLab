@@ -54,6 +54,18 @@ def get_config_by_study_id(study_id: str) -> dict | None:
     return row[0] if row is not None else None
 
 
+def delete_config_by_study_id(study_id: str) -> bool:
+    with psycopg.connect(database_url) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM experiments WHERE config #>> '{plan,studyId}' = %s RETURNING id",
+                (study_id,),
+            )
+            deleted = cur.fetchone()
+
+    return deleted is not None
+
+
 def update_experiment(experiment_id: int, name: str, config: dict) -> bool:
     with psycopg.connect(database_url) as conn:
         with conn.cursor() as cur:

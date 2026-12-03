@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0",
+  "exportedAt": "2026-11-24T22:55:00+01:00",
+  "plan": {
+    "studyId": "std_7f3a2c91",
+    "version": 3,
+    "status": "ready_to_start",
+    "approvedAt": "2026-11-03T10:45:00+01:00",
+    "language": "en"
+  },
+  "study": {
+    "title": "Product page perception",
+    "description": "A study of how people perceive an online store’s product page. We will explore what captures attention, how participants find pricing and delivery details, and how they proceed to purchase.",
+    "researcher": {
+      "userId": "usr_anna_kowalska",
+      "displayName": "Anna Kowalska"
+    }
+  },
+  "measurements": {
+    "maxSessionDurationSec": 1800,
+    "onTimeLimit": "end_session",
+    "methods": [
+      {
+        "id": "eye_tracking",
+        "type": "eye_tracking",
+        "outputs": [
+          "heatmap",
+          "gaze_path"
+        ]
+      },
+      {
+        "id": "click_count",
+        "type": "click_count"
+      },
+      {
+        "id": "navigation_path",
+        "type": "navigation_path"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "stp_01_fixation",
+      "order": 1,
+      "type": "solid_color_screen",
+      "color": "#EEF1F7",
+      "durationSec": 5,
+      "text": "Focus on the center of the screen"
+    },
+    {
+      "id": "stp_02_product",
+      "order": 2,
+      "type": "website",
+      "url": "https://sklep.example.pl/produkt/lampa-nova",
+      "participantInstructions": "Find the price and delivery details. Add the lamp to your cart.",
+      "allowedDomains": [
+        "sklep.example.pl"
+      ],
+      "completion": {
+        "mode": "participant_confirms",
+        "buttonLabel": "I’m done"
+      }
+    },
+    {
+      "id": "stp_03_break",
+      "order": 3,
+      "type": "solid_color_screen",
+      "color": "#191A20",
+      "durationSec": 3,
+      "text": "Thank you. The next step will begin shortly."
+    },
+    {
+      "id": "stp_04_final",
+      "order": 4,
+      "type": "website",
+      "internalTitle": "Final page",
+      "url": "https://sklep.example.pl/dziekujemy",
+      "participantInstructions": "Thank you for participating. You can now finish the study.",
+      "completion": {
+        "mode": "participant_confirms",
+        "buttonLabel": "Finish study"
+      },
+      "endsSession": true
+    }
+  ]
+}

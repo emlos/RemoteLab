@@ -1,9 +1,9 @@
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 from psycopg.errors import CheckViolation, UniqueViolation
 
-from app.database import get_config_by_study_id, save_experiment
+from app.database import delete_config_by_study_id, get_config_by_study_id, save_experiment
 
 
 router = APIRouter(tags=["config"])
@@ -43,3 +43,15 @@ def read_config(studyId: str) -> dict[str, Any]:
     if config is None:
         raise HTTPException(status_code=404, detail="Config not found")
     return config
+
+
+@router.delete("/config", status_code=204)
+def remove_config(studyId: str) -> Response:
+    try:
+        deleted = delete_config_by_study_id(studyId)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="Failed to delete config") from exc
+
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Config not found")
+    return Response(status_code=204)
