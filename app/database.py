@@ -41,6 +41,19 @@ def get_experiment() -> list[dict]:
             for row in rows
         ]
 
+
+def get_config_by_study_id(study_id: str) -> dict | None:
+    with psycopg.connect(database_url) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT config FROM experiments WHERE config #>> '{plan,studyId}' = %s",
+                (study_id,),
+            )
+            row = cur.fetchone()
+            
+    return row[0] if row is not None else None
+
+
 def update_experiment(experiment_id: int, name: str, config: dict) -> bool:
     with psycopg.connect(database_url) as conn:
         with conn.cursor() as cur:
