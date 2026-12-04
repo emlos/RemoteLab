@@ -21,7 +21,7 @@
    .\.venv\Scripts\python.exe -m alembic current
    ```
 
-4. jeżeli API czyta lub zapisuje zmienione pola, zaktualizuj też zapytania w `app/database.py` oraz modele i trasy w `app/routes/experiments.py`. i ofc commit i push do gita
+4. jeżeli API czyta lub zapisuje zmienione pola, zaktualizuj też zapytania w `app/database.py` oraz modele i trasy w `app/routes/config.py`. i ofc commit i push do gita
 
 > **WAZNE**: po git pull druga osoba uruchamia `alembic upgrade head` na swojej bazie.
 
@@ -31,9 +31,9 @@
 ### Dodanie i usuwanie kolumny
 
 ```python
-op.add_column("experiments", sa.Column("description", sa.Text(), nullable=True))
+op.add_column("experiment_config", sa.Column("description", sa.Text(), nullable=True))
 
-op.drop_column("experiments", "description")
+op.drop_column("experiment_config", "description")
 ```
 
 ### tworzenie i usuwanie
@@ -42,7 +42,7 @@ op.drop_column("experiments", "description")
 op.create_table(
     "example_events",
     sa.Column("id", sa.BigInteger(), sa.Identity(always=True), primary_key=True),
-    sa.Column("experiment_id", sa.BigInteger(), sa.ForeignKey("experiments.id"), nullable=False),
+    sa.Column("experiment_id", sa.BigInteger(), sa.ForeignKey("experiment_config.id"), nullable=False),
     sa.Column("data", postgresql.JSONB(), nullable=False),
     sa.Column(
         "created_at",
@@ -57,7 +57,7 @@ op.create_table(
 ### Zmiana nazwy kolumny
 
 ```python
-op.alter_column("experiments", "name", new_column_name="title")
+op.alter_column("experiment_config", "name", new_column_name="title")
 ```
 
 ### zmiana typu kolumny
@@ -76,7 +76,7 @@ op.alter_column(
 ### zmiana `NULL` na `NOT NULL`
 
 ```python
-op.alter_column("experiments", "description", existing_type=sa.Text(), nullable=False)
+op.alter_column("experiment_config", "description", existing_type=sa.Text(), nullable=False)
 ```
 
 
@@ -112,7 +112,7 @@ Przykład dodania daty i czasu utworzenia, ustawianego przez bazę:
 
 ```python
 op.add_column(
-    "experiments",
+    "experiment_config",
     sa.Column(
         "created_at",
         sa.DateTime(timezone=True),

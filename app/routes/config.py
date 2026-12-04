@@ -3,7 +3,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Response
 from psycopg.errors import CheckViolation, UniqueViolation
 
-from app.database import delete_config_by_study_id, get_config_by_study_id, save_experiment
+from app.database import delete_config_by_study_id, get_config_by_study_id, save_config
 
 
 router = APIRouter(tags=["config"])
@@ -22,7 +22,7 @@ def create_config(config: dict[str, Any]) -> dict[str, str]:
     name = title if isinstance(title, str) and title.strip() else study_id
 
     try:
-        save_experiment(name, config)
+        save_config(name, config)
     except UniqueViolation as exc:
         raise HTTPException(status_code=409, detail="Study ID already exists") from exc
     except CheckViolation as exc:
