@@ -130,20 +130,6 @@ $response = Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8000/api/v1/hea
 $response.status
 ```
 
-#### POST
-
-```powershell
-$body = @{
-    name = "Test UX"
-    config = @{ tasks = @("Znajdź przycisk") }
-} | ConvertTo-Json -Depth 10
-
-Invoke-RestMethod -Method Post `
-    -Uri "http://127.0.0.1:8000/api/v1/experiments" `
-    -ContentType "application/json; charset=utf-8" `
-    -Body $body
-```
-
 btw nie lubisz powershella? zainstaluj [bruno](https://www.usebruno.com/) w ktorym masz edytor i wizualizacje api requestow.
 
 ...albo prosciej: jak serwer jest uruchomiony mozesz tu: <http://127.0.0.1:8000/docs>
