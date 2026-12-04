@@ -8,7 +8,5 @@
 
 ## Lista kontrolna
 
-- [ ] Zmiana dotyczy jednego zadania.
-- [ ] Sprawdziłem/sprawdziłam działanie zmiany lokalnie.
-- [ ] Zaktualizowałem/zaktualizowałam `TODO.md`, jeśli zadanie jest ukończone.
-- [ ] Poprosiłem/poprosiłam inną osobę o review.
+- [ ] Zmiana dotyczy jednego zadania
+- [ ] Sprawdziłem/sprawdziłam działanie zmiany lokalnie
