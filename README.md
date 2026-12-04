@@ -108,6 +108,21 @@ python3 -m uvicorn app.main:app --reload
 
 ## przyklady api
 
+#### Konfiguracja badania
+
+```powershell
+Invoke-RestMethod -Method Post `
+    -Uri "http://127.0.0.1:8000/api/v1/config" `
+    -ContentType "application/json; charset=utf-8" `
+    -Body (Get-Content .\research.json -Raw -Encoding UTF8)
+
+Invoke-RestMethod -Method Get `
+    -Uri "http://127.0.0.1:8000/api/v1/config?studyId=std_7f3a2c91"
+```
+
+`GET /api/v1/config?studyId=...` zwraca sam zapisany obiekt konfiguracji; brak
+badania zwraca `404`. Po zmianie kodu uruchom `alembic upgrade head`.
+
 #### GET
 
 ```powershell
