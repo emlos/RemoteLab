@@ -2,6 +2,9 @@ import psycopg
 import os
 from dotenv import load_dotenv
 import json
+import base64
+import hashlib
+import secrets
 
 load_dotenv()
 
@@ -49,3 +52,42 @@ def delete_config_by_study_id(study_id: str) -> bool:
             deleted = cur.fetchone()
 
     return deleted is not None
+
+
+def _generate_participant_code(study_id: str) -> str:
+    seed = study_id.encode("utf-8") + b":" + secrets.token_bytes(32)
+    return base64.b32encode(hashlib.sha256(seed).digest()).decode("ascii")[:8]
+
+
+def create_participation_codes(study_id: str, count: int) -> list[str] | None:
+    with psycopg.connect(database_url) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id FROM experiment_config
+                WHERE config #>> '{plan,studyId}' = %s
+                FOR KEY SHARE
+                """,
+                (study_id,),
+            )
+            study = cur.fetchone()
+            if study is None:
+                return None
+
+            codes = []
+            while len(codes) < count:
+                code = _generate_participant_code(study_id)
+                cur.execute(
+                    """
+                    INSERT INTO participation_codes ("participantCode", study_id)
+                    VALUES (%s, %s)
+                    ON CONFLICT ("participantCode") DO NOTHING
+                    RETURNING "participantCode"
+                    """,
+                    (code, study[0]),
+                )
+                inserted = cur.fetchone()
+                if inserted is not None:
+                    codes.append(inserted[0])
+
+    return codes
