@@ -91,3 +91,18 @@ def create_participation_codes(study_id: str, count: int) -> list[str] | None:
                     codes.append(inserted[0])
 
     return codes
+
+
+def get_config_by_participation_code(code: str) -> tuple[bool, dict] | None:
+    with psycopg.connect(database_url) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT codes.valid, study.config
+                FROM participation_codes AS codes
+                JOIN experiment_config AS study ON study.id = codes.study_id
+                WHERE codes."participantCode" = %s
+                """,
+                (code,),
+            )
+            return cur.fetchone()
