@@ -91,3 +91,20 @@ def create_participation_codes(study_id: str, count: int) -> list[str] | None:
                     codes.append(inserted[0])
 
     return codes
+
+
+def complete_participation_code(code: str) -> bool:
+    with psycopg.connect(database_url) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                UPDATE participation_codes
+                SET valid = FALSE
+                WHERE "participantCode" = %s
+                RETURNING "participantCode"
+                """,
+                (code,),
+            )
+            completed = cur.fetchone()
+
+    return completed is not None

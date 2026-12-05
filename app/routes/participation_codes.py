@@ -1,7 +1,7 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel, Field
 
-from app.database import create_participation_codes
+from app.database import complete_participation_code, create_participation_codes
 
 
 router = APIRouter(tags=["participation codes"])
@@ -34,3 +34,22 @@ def create_codes(studyId: str, request: CreateCodesRequest) -> CreateCodesRespon
         raise HTTPException(status_code=404, detail="Study config not found")
 
     return CreateCodesResponse(studyId=studyId, codes=codes)
+
+
+@router.post(
+    "/participation/{code}/complete",
+    status_code=204,
+    responses={404: {"description": "Participation code not found"}},
+)
+def complete_participation(code: str) -> Response:
+    try:
+        completed = complete_participation_code(code)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500, detail="Failed to complete participation"
+        ) from exc
+
+    if not completed:
+        raise HTTPException(status_code=404, detail="Participation code not found")
+
+    return Response(status_code=204)
