@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel, Field
 
-from app.database import complete_participation_code, create_participation_codes
+from app.database import complete_participation_code, create_participation_codes, get_config_by_participation_code
 
 
 router = APIRouter(tags=["participation codes"])
@@ -53,3 +53,26 @@ def complete_participation(code: str) -> Response:
         raise HTTPException(status_code=404, detail="Participation code not found")
 
     return Response(status_code=204)
+
+
+@router.get(
+    "/participation/{code}/config",
+    responses={
+        404: {"description": "Participation code not found"},
+        410: {"description": "Participation code is no longer valid"},
+    },
+)
+def read_participation_config(code: str) -> dict[str, Any]:
+    try:
+        participation = get_config_by_participation_code(code)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="Failed to read config") from exc
+
+    if participation is None:
+        raise HTTPException(status_code=404, detail="Participation code not found")
+
+    valid, config = participation
+    if not valid:
+        raise HTTPException(status_code=410, detail="Participation code is no longer valid")
+
+    return config
