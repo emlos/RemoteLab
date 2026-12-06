@@ -59,9 +59,7 @@
       t: Math.round(now),
       step: STEPS[step][0],
       bs: kategorie.map((c) => +c.score.toFixed(4)), // 52 blendshape'y
-      head: Array.from(
-        result.facialTransformationMatrixes?.[0]?.data || [],
-      ), // macierz głowy 4x4
+      head: Array.from(result.facialTransformationMatrixes?.[0]?.data || []), // macierz głowy 4x4
     };
     if (frameNo++ % LM_EVERY === 0 && result.faceLandmarks?.[0]) {
       // 478 punktów (x,y,z)
@@ -162,12 +160,8 @@
         JSON.stringify(profileData),
       );
     } catch (error) {
-      console.error(
-        "Nie udało się zapisać profilu kalibracji twarzy.",
-        error,
-      );
-      els.text.textContent =
-        "Nie udało się zapisać profilu kalibracji twarzy";
+      console.error("Nie udało się zapisać profilu kalibracji twarzy.", error);
+      els.text.textContent = "Nie udało się zapisać profilu kalibracji twarzy";
       return;
     }
     setTimeout(() => onDone && onDone(), 800);

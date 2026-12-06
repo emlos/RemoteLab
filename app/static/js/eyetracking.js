@@ -100,8 +100,7 @@ function showPoint() {
   };
   window.pointChangedAt = performance.now();
   activeEl.classList.add("active");
-  progress.textContent =
-    "Postęp: " + (currentPoint + 1) + "/" + points.length;
+  progress.textContent = "Postęp: " + (currentPoint + 1) + "/" + points.length;
 
   window.currentSamples = [];
 
@@ -230,10 +229,8 @@ window.updatePreviewGazeModel = function () {
   const avg = calculateAverageEyePosition(recent);
   if (!avg) return;
   const jitter =
-    recent.reduce(
-      (sum, p) => sum + Math.hypot(p.x - avg.x, p.y - avg.y),
-      0,
-    ) / recent.length;
+    recent.reduce((sum, p) => sum + Math.hypot(p.x - avg.x, p.y - avg.y), 0) /
+    recent.length;
   if (jitter > 0.085) return;
 
   window.previewGazeModel = buildAnchorModel([
@@ -251,8 +248,7 @@ function buildGazeModel(results) {
   if (data.length < 2) return null;
 
   function fitAxis(eyeKey, screenKey) {
-    const avgEye =
-      data.reduce((sum, p) => sum + p[eyeKey], 0) / data.length;
+    const avgEye = data.reduce((sum, p) => sum + p[eyeKey], 0) / data.length;
     const avgScreen =
       data.reduce((sum, p) => sum + p[screenKey], 0) / data.length;
     const minEye = Math.min(...data.map((p) => p[eyeKey]));
@@ -286,8 +282,7 @@ function buildGazeModel(results) {
   if (data.length < 5 || !simple.x || !simple.y) return simple;
 
   // Obliczenie macierzy kowariancji do dopasowania płaszczyzny 2D (afinicznej)
-  const mean = (key) =>
-    data.reduce((sum, p) => sum + p[key], 0) / data.length;
+  const mean = (key) => data.reduce((sum, p) => sum + p[key], 0) / data.length;
   const mx = mean("eyeX"),
     my = mean("eyeY");
   const px = mean("screenX"),
@@ -312,11 +307,7 @@ function buildGazeModel(results) {
     yTargetY += dy * (p.screenY - py);
   }
 
-  if (
-    xx < 0.001 ||
-    yy < 0.0005 ||
-    Math.abs(xy / Math.sqrt(xx * yy)) > 0.94
-  ) {
+  if (xx < 0.001 || yy < 0.0005 || Math.abs(xy / Math.sqrt(xx * yy)) > 0.94) {
     return simple;
   }
 
@@ -324,10 +315,7 @@ function buildGazeModel(results) {
   const a = xx * 1.06;
   const d = yy * 1.06;
   const det = a * d - xy * xy;
-  const solve = (u, v) => [
-    (u * d - v * xy) / det,
-    (v * a - u * xy) / det,
-  ];
+  const solve = (u, v) => [(u * d - v * xy) / det, (v * a - u * xy) / det];
   const [ax, bx] = solve(xTargetX, yTargetX);
   const [ay, by] = solve(xTargetY, yTargetY);
   if (
