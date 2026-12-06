@@ -1,0 +1,48 @@
+const codeInput = document.getElementById("participant-code");
+const checkbox = document.getElementById("agree-checkbox");
+const dalej = document.getElementById("dalej-button");
+
+let stream = null;
+
+dalej.style.opacity = "0.5";
+
+// Okienko pytające o faktyczną zgodę na dostęp do kamerki
+checkbox.addEventListener("change", async function () {
+  if (checkbox.checked) {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: false,
+      });
+
+      // Jeśli użytkownik odznaczy checkboxa w trakcie pytania o zgodę — wyłącz kamerę
+      if (!checkbox.checked) {
+        stream.getTracks().forEach((track) => track.stop());
+        stream = null;
+        return;
+      }
+
+      dalej.disabled = false;
+      dalej.style.opacity = "1";
+    } catch (error) {
+      alert("Nie udało się uzyskać dostępu do kamery.");
+      checkbox.checked = false;
+    }
+  } else {
+    if (stream) {
+      stream.getTracks().forEach((track) => track.stop());
+      stream = null;
+    }
+
+    dalej.disabled = true;
+    dalej.style.opacity = "0.5";
+  }
+});
+
+// Zatrzymanie kamerki po kliknięciu DALEJ i przejście do kalibracji
+dalej.addEventListener("click", async function () {
+  if (stream) {
+    stream.getTracks().forEach((track) => track.stop());
+    window.location.href = "/calibration";
+  }
+});

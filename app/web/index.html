@@ -1,12 +1,11 @@
-<!-- EKRAN POWITALNY PIERWSZY JAKI SIE WYSWIETLI-->
-
+<!-- EKRAN POWITALNY PIERWSZY JAKI SIE WYSWIETLI -->
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ipz</title>
-    <link rel="stylesheet" href="../static/style.css" />
+    <link rel="stylesheet" href="/static/style.css" />
   </head>
 
   <body class="welcome">
@@ -18,70 +17,26 @@
           jego emocję.
         </p>
       </div>
-      <label id="big-text">KOD UCZESTNIKA:</label>
-      <input class="input" type="text" inputmode="numeric" />
+
+      <label class="big-text" for="participant-code">KOD UCZESTNIKA:</label>
+      <input
+        id="participant-code"
+        class="input"
+        type="text"
+        inputmode="numeric"
+      />
 
       <label id="agree-button">
         <input type="checkbox" id="agree-checkbox" />
         <span id="agree-text">Zgadzam się na użycie kamery i moich danych</span>
       </label>
+
       <button id="dalej-button" disabled>
         DALEJ
         <!-- PRZYCISK ZADZIALA TYLKO GDY KAMERKA JEST WLACZONA! -->
       </button>
     </div>
 
-    <p></p>
-
-    <!-- OKIENKO PYTAJACE O FAKTYCZNA ZGODE O DOSTEP DO KAMERKI-->
-    <script>
-      const checkbox = document.getElementById("agree-checkbox");
-      const dalej = document.getElementById("dalej-button");
-
-      let stream = null;
-
-      dalej.style.opacity = "0.5";
-
-      checkbox.addEventListener("change", async function () {
-        if (checkbox.checked) {
-          try {
-            stream = await navigator.mediaDevices.getUserMedia({
-              video: true,
-              audio: false,
-            });
-
-            //JESLI UZYTKOWNIK STWIERDZI ZE ODZNACZY CHECKBOXA - MA BYC KAMERA WYLACZONA KONIECZNIE
-            if (!checkbox.checked) {
-              stream.getTracks().forEach((track) => track.stop());
-              stream = null;
-              return;
-            }
-
-            dalej.disabled = false;
-            dalej.style.opacity = "1";
-          } catch (error) {
-            alert("Nie udało się uzyskać dostępu do kamery.");
-            checkbox.checked = false;
-          }
-        } else {
-          if (stream) {
-            stream.getTracks().forEach((track) => track.stop());
-            stream = null;
-          }
-
-          dalej.disabled = true;
-          dalej.style.opacity = "0.5";
-        }
-      });
-
-      //ZATRZYMANIE KAMERKI PO KLIKNIECIU DALEJ
-      dalej.addEventListener("click", function () {
-        if (stream) {
-          stream.getTracks().forEach((track) => track.stop());
-          window.location.href = "/calibration";
-        }
-      });
-    </script>
+    <script src="/static/js/validation.js" defer></script>
   </body>
 </html>
-f

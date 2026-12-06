@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel, Field
+from typing import Any
 
 from app.database import complete_participation_code, create_participation_codes, get_config_by_participation_code
 
