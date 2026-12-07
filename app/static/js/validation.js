@@ -66,7 +66,7 @@ dalej.addEventListener("click", async function () {
     return;
   }
 
- //cheat code 67 <3
+  //cheat code 67 <3
   if (code === "67") {
     goToCalibration("67", 1800); // 30m wg 1gr
     return;

@@ -328,7 +328,7 @@ function buildGazeModel(results) {
   return { type: "affine", mx, my, px, py, ax, bx, ay, by };
 }
 
-// Waliduje wyniki po 9 punktach (liczba próbek i ruch poziomy) 
+// Waliduje wyniki po 9 punktach (liczba próbek i ruch poziomy)
 // Waliduje wyniki po 9 punktach (liczba próbek i ruch poziomy)
 function finishAndValidateCalibration() {
   const data = window.calibrationResults;
