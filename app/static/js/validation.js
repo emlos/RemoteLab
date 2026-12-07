@@ -65,6 +65,8 @@ dalej.addEventListener("click", async function () {
 
   //cheat code 67 <3
   if (code === "67") {
+    localStorage.setItem("participationCode", "67");
+    localStorage.setItem("maxSessionDurationSec", "1800"); //30m wg 1gr
     goToCalibration();
     return;
   }
@@ -72,6 +74,11 @@ dalej.addEventListener("click", async function () {
   const response = await fetch(`/api/v1/participation/${code}/config`);
 
   if (response.ok) {
+    const config = await response.json();
+    const maxSec = config?.measurements?.maxSessionDurationSec ?? 1800;
+
+    localStorage.setItem("participationCode", code);
+    localStorage.setItem("maxSessionDurationSec", String(maxSec));
     goToCalibration();
   } else if (response.status === 410) {
     codeError.textContent = "Ten kod został już zużyty.";
