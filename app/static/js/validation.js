@@ -1,10 +1,15 @@
 const codeInput = document.getElementById("participant-code");
 const checkbox = document.getElementById("agree-checkbox");
 const dalej = document.getElementById("dalej-button");
+const codeError = document.getElementById("code-error");
 
 let stream = null;
 
 dalej.style.opacity = "0.5";
+
+codeInput.addEventListener("input", () => {
+  codeError.textContent = "";
+});
 
 // Okienko pytające o faktyczną zgodę na dostęp do kamerki
 checkbox.addEventListener("change", async function () {
@@ -39,10 +44,38 @@ checkbox.addEventListener("change", async function () {
   }
 });
 
-// Zatrzymanie kamerki po kliknięciu DALEJ i przejście do kalibracji
-dalej.addEventListener("click", async function () {
+//zeby kamerka niepotrzebnie w tle nie wisiala
+function goToCalibration() {
   if (stream) {
     stream.getTracks().forEach((track) => track.stop());
-    window.location.href = "/calibration";
+    stream = null;
+  }
+  window.location.href = "/calibration";
+}
+
+//walidacja kodu uczestnika po kliknieciu "DALEJ"
+dalej.addEventListener("click", async function () {
+  codeError.textContent = "";
+  const code = codeInput.value.trim();
+
+  if (!code) {
+    codeError.textContent = "Wpisz kod uczestnika.";
+    return;
+  }
+
+  //cheat code 67 <3
+  if (code === "67") {
+    goToCalibration();
+    return;
+  }
+  //czy kod istnieje get backend
+  const response = await fetch(`/api/v1/participation/${code}/config`);
+
+  if (response.ok) {
+    goToCalibration();
+  } else if (response.status === 410) {
+    codeError.textContent = "Ten kod został już zużyty.";
+  } else {
+    codeError.textContent = "Podany kod nie istnieje.";
   }
 });

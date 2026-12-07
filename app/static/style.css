@@ -365,3 +365,11 @@ label.big-text {
   font-size: 18px;
   margin: 10px auto;
 }
+
+.error-message {
+  color: #ff4d4d;
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 20px;
+  margin-top: 6px;
+}
