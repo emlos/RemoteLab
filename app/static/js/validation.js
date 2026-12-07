@@ -45,12 +45,15 @@ checkbox.addEventListener("change", async function () {
 });
 
 //zeby kamerka niepotrzebnie w tle nie wisiala
-function goToCalibration() {
+function goToCalibration(participationCode, maxSec) {
   if (stream) {
     stream.getTracks().forEach((track) => track.stop());
-    stream = null;
   }
-  window.location.href = "/calibration";
+  const params = new URLSearchParams({
+    code: participationCode,
+    maxSec: String(maxSec),
+  });
+  window.location.href = `/calibration?${params.toString()}`;
 }
 
 //walidacja kodu uczestnika po kliknieciu "DALEJ"
@@ -65,11 +68,10 @@ dalej.addEventListener("click", async function () {
 
   //cheat code 67 <3
   if (code === "67") {
-    localStorage.setItem("participationCode", "67");
-    localStorage.setItem("maxSessionDurationSec", "1800"); //30m wg 1gr
-    goToCalibration();
+    goToCalibration("67", 1800); // 30m wg 1gr
     return;
   }
+
   //czy kod istnieje get backend
   const response = await fetch(`/api/v1/participation/${code}/config`);
 
@@ -77,9 +79,7 @@ dalej.addEventListener("click", async function () {
     const config = await response.json();
     const maxSec = config?.measurements?.maxSessionDurationSec ?? 1800;
 
-    localStorage.setItem("participationCode", code);
-    localStorage.setItem("maxSessionDurationSec", String(maxSec));
-    goToCalibration();
+    goToCalibration(code, maxSec);
   } else if (response.status === 410) {
     codeError.textContent = "Ten kod został już zużyty.";
   } else {
