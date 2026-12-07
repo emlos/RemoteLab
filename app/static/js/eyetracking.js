@@ -328,7 +328,8 @@ function buildGazeModel(results) {
   return { type: "affine", mx, my, px, py, ax, bx, ay, by };
 }
 
-// Waliduje wyniki po 9 punktach (liczba próbek i ruch poziomy) i zapisuje modele w localStorage
+// Waliduje wyniki po 9 punktach (liczba próbek i ruch poziomy) 
+// Waliduje wyniki po 9 punktach (liczba próbek i ruch poziomy)
 function finishAndValidateCalibration() {
   const data = window.calibrationResults;
   const hasEnoughSamples = data.every(
@@ -365,20 +366,11 @@ function finishAndValidateCalibration() {
     return;
   }
 
-  localStorage.setItem("eyeCalibrationData", JSON.stringify(data));
-  localStorage.setItem(
-    "eyeCalibrationModel",
-    JSON.stringify(window.gazeCalibrationModel),
-  );
-  localStorage.setItem(
-    "eyeCalibrationModelV2",
-    JSON.stringify(window.gazeAnchorModel),
-  );
   progress.textContent =
     "Kalibracja oczu zakonczona pomyślnie! Za chwilę rozpocznie się kalibracja twarzy.";
 
   window.startFaceCalibration(() => {
-    window.location.href = "/experiment";
+    window.location.href = "/experiment" + window.location.search;
   });
 }
 

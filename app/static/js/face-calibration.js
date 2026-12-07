@@ -145,25 +145,7 @@
     els.text.textContent = "Kalibracja twarzy zakończona";
     els.count.textContent = "✓";
     els.bar.style.width = "100%";
-    const data = {
-      createdAt: new Date().toISOString(),
-      blendshapeNames: names,
-      steps: STEPS.map((s) => s[0]),
-      step_stats: stepStats,
-      profile: Profile(),
-      frames,
-    };
-    try {
-      const { frames: _frames, ...profileData } = data;
-      localStorage.setItem(
-        "faceCalibrationProfile",
-        JSON.stringify(profileData),
-      );
-    } catch (error) {
-      console.error("Nie udało się zapisać profilu kalibracji twarzy.", error);
-      els.text.textContent = "Nie udało się zapisać profilu kalibracji twarzy";
-      return;
-    }
+
     setTimeout(() => onDone && onDone(), 800);
   }
 

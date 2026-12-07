@@ -1,10 +1,10 @@
 const timerEl = document.getElementById("timer");
 const stopModal = document.getElementById("stop-modal");
-const code = localStorage.getItem("participationCode");
-const maxSec = Number(localStorage.getItem("maxSessionDurationSec")) || 1800;
-const startedAt =
-  Number(localStorage.getItem("sessionStartedAt")) || Date.now();
-localStorage.setItem("sessionStartedAt", String(startedAt));
+
+const params = new URLSearchParams(window.location.search);
+const code = params.get("code");
+const maxSec = Number(params.get("maxSec")) || 1800;
+const startedAt = Date.now();
 
 let ended = false;
 
@@ -19,10 +19,6 @@ function endSession() {
       keepalive: true,
     });
   }
-
-  localStorage.removeItem("participationCode");
-  localStorage.removeItem("maxSessionDurationSec");
-  localStorage.removeItem("sessionStartedAt");
 
   stopModal?.classList.add("hidden");
   document.getElementById("session-ended-screen")?.classList.remove("hidden");
