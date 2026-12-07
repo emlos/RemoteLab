@@ -1,39 +1,41 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ipz</title>
+    <link rel="stylesheet" href="../static/style.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ipz</title>
-  <link rel="stylesheet" href="../static/style.css" />
-</head>
+  <body class="badania">
+    <div id="badania-nav">
+      <p id="napis">Czas badania:<span id="timer"> 00:00</span></p>
+      <button id="stop-button">STOP</button>
+    </div>
 
-<body class="badania">
-  <div id="badania-nav">
-    <p id="napis">Czas badania:<span id="timer"> 00:00</span></p>
-    <button id="stop-button">STOP</button>
-  </div>
-
-  <!-- potweirdzenie przerwania badanai -->
-  <div id="stop-modal" class="modal-overlay hidden">
-    <div class="modal-box">
-      <h3>Przerwać badanie?</h3>
-      <p>Po zakończeniu nie będzie można wrócić do tej sesji, a kod uczestnika zostanie zużyty.</p>
-      <div class="modal-actions">
-        <button id="cancel-stop-btn" class="btn-secondary">Anuluj</button>
-        <button id="confirm-stop-btn" class="btn-danger">Tak, zakończ</button>
+    <!-- potweirdzenie przerwania badanai -->
+    <div id="stop-modal" class="modal-overlay hidden">
+      <div class="modal-box">
+        <h3>Przerwać badanie?</h3>
+        <p>
+          Po zakończeniu nie będzie można wrócić do tej sesji, a kod uczestnika
+          zostanie zużyty.
+        </p>
+        <div class="modal-actions">
+          <button id="cancel-stop-btn" class="btn-secondary">Anuluj</button>
+          <button id="confirm-stop-btn" class="btn-danger">Tak, zakończ</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- ekran po zakonczeniu badania -->
-  <div id="session-ended-screen" class="hidden">
-    <h2>Badanie zakończone</h2>
-    <p>Dziękujemy za udział w badaniu.</p>
-    <a href="/" class="back-home-btn">Wróć na stronę główną</a>
-  </div>
+    <!-- ekran po zakonczeniu badania -->
+    <div id="session-ended-screen" class="hidden">
+      <h2>Badanie zakończone</h2>
+      <p>Dziękujemy za udział w badaniu.</p>
+      <a href="/" class="back-home-btn">Wróć na stronę główną</a>
+    </div>
 
-  <script src="/static/js/session-timer.js"></script> <!-- timer 30m -->
-</body>
-
+    <script src="/static/js/session-timer.js"></script>
+    <!-- timer 30m -->
+  </body>
 </html>
