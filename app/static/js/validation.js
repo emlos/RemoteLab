@@ -7,6 +7,14 @@ let stream = null;
 
 dalej.style.opacity = "0.5";
 
+const urlParams = new URLSearchParams(window.location.search);
+const urlCode = urlParams.get("code");
+
+if (urlCode !== null) {
+  codeInput.value = urlCode.trim();
+  codeInput.readOnly = true;
+}
+
 codeInput.addEventListener("input", () => {
   codeError.textContent = "";
 });
@@ -81,8 +89,16 @@ dalej.addEventListener("click", async function () {
 
     goToCalibration(code, maxSec);
   } else if (response.status === 410) {
+    if (urlCode !== null) {
+      window.location.href = "/not-found";
+      return;
+    }
     codeError.textContent = "Ten kod został już zużyty.";
   } else {
+    if (urlCode !== null) {
+      window.location.href = "/not-found";
+      return;
+    }
     codeError.textContent = "Podany kod nie istnieje.";
   }
 });
