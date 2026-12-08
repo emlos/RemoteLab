@@ -21,3 +21,7 @@ def calibration() -> FileResponse:
 @router.get("/experiment")
 def experiment() -> FileResponse:
     return FileResponse(WEB_DIR / "experiment.html")
+
+@router.get("/{full_path:path}", status_code=404)
+def not_found(full_path: str) -> FileResponse:
+    return FileResponse(WEB_DIR / "not_found.html", status_code=404)
