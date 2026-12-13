@@ -29,6 +29,7 @@ window.gazeCalibrationModel = null;
 window.gazeAnchorModel = null;
 window.previewGazeModel = null;
 window.activeCalibrationTarget = null;
+window.lastPredictedGaze = null;
 window.pointChangedAt = 0;
 window.lastPreviewModelBuildAt = 0;
 
@@ -63,6 +64,7 @@ start.addEventListener("click", function () {
   window.resetGazeTracking?.(true);
 
   window.calibrationStarted = true;
+  window.calibrationRecorder?.start();
 
   camera.style.opacity = "0";
   eyeCanvas.style.opacity = "0";
@@ -329,7 +331,6 @@ function buildGazeModel(results) {
 }
 
 // Waliduje wyniki po 9 punktach (liczba próbek i ruch poziomy)
-// Waliduje wyniki po 9 punktach (liczba próbek i ruch poziomy)
 function finishAndValidateCalibration() {
   const data = window.calibrationResults;
   const hasEnoughSamples = data.every(
@@ -362,13 +363,14 @@ function finishAndValidateCalibration() {
     window.previewGazeModel = null;
     window.resetGazeTracking?.(true);
     window.calibrationStarted = true;
+    window.calibrationRecorder?.start();
     showPoint();
     return;
   }
 
   progress.textContent =
     "Kalibracja oczu zakonczona pomyślnie! Za chwilę rozpocznie się kalibracja twarzy.";
-
+  window.calibrationRecorder?.setPhase("expression_calibration");
   window.startFaceCalibration(() => {
     window.location.href = "/experiment" + window.location.search;
   });
@@ -430,6 +432,7 @@ window.resetGazeTracking = function (fullReset = false) {
     smoothX = targetX = 50;
     smoothY = targetY = 50;
     filteredRaw = null;
+    window.lastPredictedGaze = null;
     rawHistory.length = 0;
     lastAnimationTime = 0;
     gazeDot.style.left = "0";
@@ -513,6 +516,7 @@ function updateGazeDot(rawX, rawY) {
     const prediction = predictAnchorGaze(model, filteredRaw);
     targetX = Math.max(10, Math.min(90, prediction.x));
     targetY = Math.max(10, Math.min(90, prediction.y));
+    window.lastPredictedGaze = { xPct: targetX, yPct: targetY };
     return;
   }
 
@@ -638,6 +642,8 @@ async function detectFace() {
 
           const result = faceLandmarker.detectForVideo(video, now);
           const hasFace = result.faceLandmarks.length > 0;
+          const gaze = hasFace ? getBlendshapeGaze(result.faceBlendshapes) : null;
+
           window.onFaceFrame?.(result, now, hasFace);
           missingFaceFrames = hasFace ? 0 : missingFaceFrames + 1;
           const detected =
@@ -660,8 +666,6 @@ async function detectFace() {
               drawEyeBox(landmarks, RIGHT_EYE);
             }
 
-            const gaze = getBlendshapeGaze(result.faceBlendshapes);
-
             if (gaze) {
               if (window.isCollectingSamples) {
                 window.currentSamples.push(gaze);
@@ -681,6 +685,13 @@ async function detectFace() {
             gazeDot.style.display = "none";
           }
 
+          window.calibrationRecorder?.updateFrame(
+            result,
+            hasFace,
+            gaze,
+            window.lastPredictedGaze ?? null,
+          );
+
           if (!window.calibrationStarted) {
             if (start.disabled !== !detected) start.disabled = !detected;
           }
@@ -696,6 +707,7 @@ async function detectFace() {
         window.faceDetected = false;
         gazeDot.style.display = "none";
         faceStatus.textContent = "Brak aktualnego obrazu z kamery";
+        window.calibrationRecorder?.updateFrame(null, false, null, null);
         if (window.updateCalibration) {
           window.updateCalibration();
         }
