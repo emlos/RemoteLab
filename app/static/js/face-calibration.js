@@ -85,7 +85,10 @@
       nextStep();
     }
 
-    if (active) render();
+    if (active && step < STEPS.length) {
+      window.calibrationRecorder?.setExpressionState(STEPS[step][0], phase);
+      render();
+    }
   }
 
   // Przechodzi do kolejnego kroku kalibracji
@@ -142,6 +145,9 @@
     active = false;
     clearInterval(timer);
 
+    const calibrationPayload = window.calibrationRecorder?.stop();
+    console.log("Zebrane dane kalibracji (15Hz):", calibrationPayload);
+
     els.text.textContent = "Kalibracja twarzy zakończona";
     els.count.textContent = "✓";
     els.bar.style.width = "100%";
@@ -162,6 +168,8 @@
     names = null;
     facePresent = false;
     lastTick = performance.now();
+
+    window.calibrationRecorder?.setExpressionState(STEPS[0][0], "prep");
 
     gazeDot.style.display = "none";
     points.forEach((p) => (p.style.display = "none"));
