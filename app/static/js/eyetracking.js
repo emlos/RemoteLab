@@ -642,7 +642,9 @@ async function detectFace() {
 
           const result = faceLandmarker.detectForVideo(video, now);
           const hasFace = result.faceLandmarks.length > 0;
-          const gaze = hasFace ? getBlendshapeGaze(result.faceBlendshapes) : null;
+          const gaze = hasFace
+            ? getBlendshapeGaze(result.faceBlendshapes)
+            : null;
 
           window.onFaceFrame?.(result, now, hasFace);
           missingFaceFrames = hasFace ? 0 : missingFaceFrames + 1;

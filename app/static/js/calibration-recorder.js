@@ -1,7 +1,6 @@
 (function () {
-  const SAMPLE_INTERVAL_MS = 1000 / 15; 
-  const MAX_NO_FACE_MS = 5000; 
-
+  const SAMPLE_INTERVAL_MS = 1000 / 15;
+  const MAX_NO_FACE_MS = 5000;
 
   const EXPRESSION_RULES = {
     neutral: (s) =>
@@ -245,7 +244,10 @@
       try {
         sessionStorage.setItem("calibrationData", JSON.stringify(payload));
       } catch (e) {
-        console.warn("Nie udało się zapisać danych kalibracji w sessionStorage:", e);
+        console.warn(
+          "Nie udało się zapisać danych kalibracji w sessionStorage:",
+          e,
+        );
       }
       return payload;
     },
