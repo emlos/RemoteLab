@@ -3,6 +3,17 @@ const checkbox = document.getElementById("agree-checkbox");
 const dalej = document.getElementById("dalej-button");
 const codeError = document.getElementById("code-error");
 
+//spr czy przegladarka podoła
+const browserWarning = document.getElementById("browser-warning");
+
+//jesli przelgadarka nie ma modulu kamery lub nie ma funkcji do jej wlaczenia
+if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+  browserWarning.hidden = false;
+  codeInput.disabled = true;
+  checkbox.disabled = true;
+  dalej.disabled = true;
+}
+
 let stream = null;
 
 dalej.style.opacity = "0.5";
