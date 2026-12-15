@@ -34,7 +34,11 @@ def get_config_by_study_id(study_id: str) -> dict | None:
     with psycopg.connect(database_url) as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "SELECT config FROM experiment_config WHERE config #>> '{plan,studyId}' = %s",
+                """
+                SELECT config FROM experiment_config
+                WHERE config #>> '{plan,studyId}' = %s
+                AND is_deleted = FALSE
+                """,
                 (study_id,),
             )
             row = cur.fetchone()
@@ -46,7 +50,14 @@ def delete_config_by_study_id(study_id: str) -> bool:
     with psycopg.connect(database_url) as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "DELETE FROM experiment_config WHERE config #>> '{plan,studyId}' = %s RETURNING id",
+                """
+                UPDATE experiment_config
+                SET is_deleted = TRUE,
+                    deleted_on = CURRENT_TIMESTAMP
+                WHERE config #>> '{plan,studyId}' = %s
+                    AND is_deleted = FALSE
+                RETURNING id
+                """,
                 (study_id,),
             )
             deleted = cur.fetchone()
@@ -66,6 +77,7 @@ def create_participation_codes(study_id: str, count: int) -> list[str] | None:
                 """
                 SELECT id FROM experiment_config
                 WHERE config #>> '{plan,studyId}' = %s
+                AND is_deleted = FALSE
                 FOR KEY SHARE
                 """,
                 (study_id,),
@@ -117,6 +129,7 @@ def get_config_by_participation_code(code: str) -> tuple[bool, dict] | None:
                 FROM participation_codes AS codes
                 JOIN experiment_config AS study ON study.id = codes.study_id
                 WHERE codes."participantCode" = %s
+                AND study.is_deleted = FALSE
                 """,
                 (code,),
             )
