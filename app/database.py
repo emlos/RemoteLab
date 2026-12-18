@@ -134,3 +134,22 @@ def get_config_by_participation_code(code: str) -> tuple[bool, dict] | None:
                 (code,),
             )
             return cur.fetchone()
+
+
+def delete_calibration_by_participant_code(code: str) -> bool:
+    with psycopg.connect(database_url) as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                UPDATE calibration_data
+                SET is_deleted = TRUE,
+                    deleted_on = CURRENT_TIMESTAMP
+                WHERE "participantCode" = %s
+                    AND is_deleted = FALSE
+                RETURNING id
+                """,
+                (code,),
+            )
+            deleted = cur.fetchone()
+
+    return deleted is not None

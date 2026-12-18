@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.routes import api, config, participation_codes, web
+from app.routes import api, config, participation_codes, web, calibration
 
 
 app = FastAPI(title="badanie_demo1")
@@ -22,3 +22,4 @@ app.include_router(web.router)
 app.include_router(api.router, prefix="/api/v1")
 app.include_router(config.router, prefix="/api/v1")
 app.include_router(participation_codes.router, prefix="/api/v1")
+app.include_router(calibration.router, prefix="/api/v1")
